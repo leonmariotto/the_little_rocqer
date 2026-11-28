@@ -1,0 +1,6 @@
+*.html
+lf/*.svg
+lf/*.ml
+lf/common
+lf/_CoqProject
+lf/.*
