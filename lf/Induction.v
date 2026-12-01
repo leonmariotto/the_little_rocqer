@@ -19,9 +19,7 @@ From LF Require Export Basics.
     the current directory.
 
     The [_CoqProject] file should contain just the following line:
-
-      -Q . LF
-
+-Q . LF
     This maps the current directory ("[.]", which contains [Basics.v],
     [Induction.v], etc.) to the prefix (or "logical directory")
     "[LF]". Proof General, CoqIDE, and VSCoq read [_CoqProject]
@@ -243,22 +241,37 @@ Proof.
 Theorem mul_0_r : forall n:nat,
   n * 0 = 0.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. induction n as [| n' IHn'].
+  - simpl. reflexivity.
+  - simpl. rewrite -> IHn'. reflexivity.  Qed.
 
 Theorem plus_n_Sm : forall n m : nat,
   S (n + m) = n + (S m).
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n m. induction n as [| n' IHn'].
+  - simpl. reflexivity.
+  - simpl. rewrite -> IHn'. reflexivity.  Qed.
+
+Theorem plus_n_0: forall n: nat,
+  n + 0 = n.
+Proof.
+  intros n. induction n as [| n' IHn'].
+  - reflexivity.
+  - simpl. rewrite -> IHn'. reflexivity.  Qed.
 
 Theorem add_comm : forall n m : nat,
   n + m = m + n.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n m. induction n as [| n' IHn'].
+  - simpl. rewrite plus_n_0. reflexivity.
+  - simpl. rewrite -> IHn'. rewrite plus_n_Sm. reflexivity.  Qed.
 
 Theorem add_assoc : forall n m p : nat,
   n + (m + p) = (n + m) + p.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n m p. induction n as [| n' IHn'].
+  - simpl. reflexivity.
+  - simpl. rewrite -> IHn'. reflexivity.  Qed.
 (** [] *)
 
 (** **** Exercise: 2 stars, standard (double_plus)
@@ -275,7 +288,9 @@ Fixpoint double (n:nat) :=
 
 Lemma double_plus : forall n, double n = n + n .
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. induction n as [| n' IHn'].
+  - reflexivity.
+  - simpl. rewrite IHn'. rewrite plus_n_Sm. reflexivity. Qed.
 (** [] *)
 
 (** **** Exercise: 2 stars, standard (eqb_refl)
@@ -286,7 +301,9 @@ Proof.
 Theorem eqb_refl : forall n : nat,
   (n =? n) = true.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. induction n as [| n' IHn'].
+  - reflexivity.
+  - simpl. rewrite IHn'. reflexivity. Qed.
 (** [] *)
 
 (** **** Exercise: 2 stars, standard, optional (even_S)
@@ -300,7 +317,6 @@ Proof.
 
 Theorem even_S : forall n : nat,
   even (S n) = negb (even n).
-Proof.
   (* FILL IN HERE *) Admitted.
 (** [] *)
 
@@ -488,7 +504,40 @@ Proof.
 
     Theorem: Addition is commutative.
 
-    Proof: (* FILL IN HERE *)
+    Proof: (** - _Theorem_: For any [n] and [m]
+
+      n + m = m + n.
+
+    _Proof_: By induction on [n].
+
+    - First, suppose [n = 0].  We must show that
+
+        0 + m = m + 0.
+
+      By the definition of [+], this follows from
+
+        m = m + 0
+
+      By the definition of [plus_n_0], this follows from
+
+        m = m
+
+      which is immediate from the induction hypothesis.
+
+    - Next, suppose [n = S n'], where
+
+        S n' + m = m + S n'
+
+      From the induction hypothesis, this follows from
+
+        ??
+
+      By the definition of [plus_n_Sm], this follows from
+
+        ??
+
+      which is immediate from the induction hypothesis.  _Qed_. *)
+
 *)
 
 (* Do not modify the following line: *)
@@ -521,16 +570,45 @@ Definition manual_grade_for_eqb_refl_informal : option (nat*string) := None.
 Theorem add_shuffle3 : forall n m p : nat,
   n + (m + p) = m + (n + p).
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n m p.
+  rewrite add_comm.
+  replace (n + p) with (p + n).
+  - rewrite add_assoc. reflexivity.
+  - rewrite add_comm. reflexivity.
+Qed.
 
 (** Now prove commutativity of multiplication.  You will probably want
     to look for (or define and prove) a "helper" theorem to be used in
     the proof of this one. Hint: what is [n * (1 + k)]? *)
 
+Theorem mul_n_0 : forall n : nat,
+  n * 0 = 0.
+Proof.
+  intros n. induction n as [| n' IHn'].
+  - reflexivity.
+  - simpl. rewrite IHn'. reflexivity.
+Qed.
+
+Theorem mult_n_Sm : forall n m : nat,
+  n + n * m = n * S m.
+Proof.
+  intros n m. induction n as [| n' IHn'].
+  - simpl. reflexivity.
+  - simpl. rewrite add_assoc. 
+    rewrite (add_comm n' m). 
+    rewrite <- (add_assoc m n' (n' * m)).
+    rewrite IHn'.
+    reflexivity.
+Qed.
+
 Theorem mul_comm : forall m n : nat,
   m * n = n * m.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n m. induction n as [| n' IHn'].
+  - simpl. rewrite mul_n_0. reflexivity.
+  - simpl. rewrite IHn'. rewrite mult_n_Sm. reflexivity.
+Qed.
+
 (** [] *)
 
 (** **** Exercise: 3 stars, standard, optional (more_exercises)

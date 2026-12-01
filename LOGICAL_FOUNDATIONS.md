@@ -93,3 +93,17 @@ a command used between Proof. and Qed.
 `:RocqNext` and `:RocqUndo` has been mapped to <crtl-j> and <ctrl-k>.
 
 TODO WIP: Basics.v done up to line 1600
+
+### Inductions
+
+Induction over natural numbers_: If [P(n)] is some proposition
+involving a natural number [n] and we want to show that [P] holds for
+all numbers [n], we can reason like this:
+     - show that [P(O)] holds;
+     - show that, for any [n'], if [P(n')] holds, then so does
+       [P(S n')];
+     - conclude that [P(n)] holds for all [n].
+
+The `replace` tactics allow us declare a subtheorem while doing a proof, 
+it appear as a subgoal. It's usefull for non-general things that don't 
+worth a global theorem.
