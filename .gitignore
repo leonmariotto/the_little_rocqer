@@ -4,3 +4,7 @@ lf/*.ml
 lf/common
 lf/_CoqProject
 lf/.*
+lf/*.vo*
+lf/*.glob
+lf/*.mli
+lf/Makefile.coq*
